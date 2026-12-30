@@ -1,0 +1,53 @@
+{
+  "project_number": 9,
+  "project_name": "ReturnFlux v2 — E-Commerce After-Sales Experience",
+  "track": "Product",
+  "track_code": "C8",
+  "status": "COMPLETE",
+  "repo": "Saketh1966/returnflux-after-sales-platform",
+  "repo_url": "https://github.com/Saketh1966/returnflux-after-sales-platform",
+  "visibility": "PUBLIC",
+  "implementation_commit_sha": "eca0ac2d4ef362a204cdbf55acceaa8031b96d98",
+  "ai_assisted": true,
+  "dataset": {
+    "name": "Olist Brazilian E-Commerce Public Dataset (Kaggle)",
+    "license": "CC BY-NC-SA 4.0",
+    "zip_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "orders_reconciled": 99441,
+    "items_total_brl": 15843553.24,
+    "payments_total_brl": 16008872.12,
+    "reconciliation_diff_brl": 0.0,
+    "human_usability_studies_conducted": 0
+  },
+  "metrics": {
+    "spearman_delay_vs_review": -0.1762,
+    "on_time_low_review_share": 0.0923,
+    "late_gt_5d_low_review_share": 0.7814,
+    "seeded_cases_evaluated": 300,
+    "fixed_rule_routing_accuracy": 1.0,
+    "guided_flow_routing_accuracy": 1.0,
+    "fixed_manual_review_count": 119,
+    "guided_manual_review_count": 77,
+    "triage_p95_ms": 0.0047,
+    "pytest_passed": 2,
+    "pytest_total": 2,
+    "e2e_console_errors": 0
+  },
+  "cv_bullets": [
+    "Reconciled 99,441 Olist orders (0.00 BRL diff) in DuckDB, linking >5d delays to 78.1% 1-2 star share",
+    "Validated 300 seeded return cases (100% routing accuracy, 0.005ms p95), cutting manual review by 35%",
+    "Built idempotent FastAPI/SQLite returns portal, RBAC restock/refund guard & Playwright E2E (0 user interviews)"
+  ],
+  "evidence_files": [
+    "docs/PRD.md",
+    "docs/event_taxonomy.md",
+    "docs/usability_scenarios.md",
+    "reports/data_card.md",
+    "reports/benchmark.json",
+    "reports/benchmark.md",
+    "reports/test_results.txt",
+    "reports/ui_dashboard.png",
+    "reports/CV_EVIDENCE.md",
+    "ci/github-actions-ci.yml"
+  ]
+}
