@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReturnFlux v2 — E-Commerce After-Sales Experience</title>
+  <script src="/assets/plotly.min.js"></script>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #0284c7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: #0c4a6e; color: #f8fafc; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { margin: 0; font-size: 20px; }
+    .banner { font-size: 12px; background: rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 6px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 18px 22px 48px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 15px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 8px 0 3px; }
+    input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-family: inherit; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-sec { background: #e2e8f0; color: var(--ink); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .badge-warn { background: #fef3c7; color: var(--warn); }
+    .badge-bad { background: #fee2e2; color: var(--bad); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ReturnFlux v2 — E-Commerce After-Sales Experience</h1>
+      <div style="font-size:12px; color:#bae6fd;">Olist Safe-Key DuckDB Mart (CC BY-NC-SA 4.0) · Guided Triage vs Fixed-Rule Workflow</div>
+    </div>
+    <div class="banner">SIMULATED_RETURN_WORKFLOW · Olist Lacks Return Labels; All Refunds &amp; Dispositions Simulated</div>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Olist Orders Reconciled</div><div class="kpi-val" id="kpiOrders">—</div></div>
+      <div class="kpi"><div class="kpi-label">Late Delivery Rate</div><div class="kpi-val" id="kpiLate">—</div></div>
+      <div class="kpi"><div class="kpi-label">Delay-Review Spearman r</div><div class="kpi-val" id="kpiCorr">—</div></div>
+      <div class="kpi"><div class="kpi-label">300-Case Guided Accuracy</div><div class="kpi-val" id="kpiAcc">—</div></div>
+      <div class="kpi"><div class="kpi-label">Live Return Cases</div><div class="kpi-val" id="kpiReturns">—</div></div>
+      <div class="kpi"><div class="kpi-label">Support Escalations</div><div class="kpi-val" id="kpiEsc">—</div></div>
+    </div>
+
+    <div class="card" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div>
+        <h2>Olist Descriptive Friction: Delivery Delay vs Low Review Share</h2>
+        <div id="frictionChart" style="height:260px;"></div>
+      </div>
+      <div>
+        <h2>300-Case Replay: Fixed-Rule vs Guided Workflow Distribution</h2>
+        <div id="triageChart" style="height:260px;"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>Order Lookup &amp; Return Triage Request</h2>
+          <form id="returnForm">
+            <label>Olist Order ID (select real sample or paste)</label>
+            <select id="orderSelect"></select>
+            <div style="display:flex; gap:8px;">
+              <div style="flex:1;"><label>Reason</label>
+                <select id="issueReason">
+                  <option value="damaged_in_transit">damaged_in_transit</option>
+                  <option value="late_delivery">late_delivery</option>
+                  <option value="wrong_item">wrong_item</option>
+                  <option value="unopened_changed_mind">unopened_changed_mind</option>
+                  <option value="missing_parts">missing_parts</option>
+                </select>
+              </div>
+              <div style="flex:1;"><label>Item Condition</label>
+                <select id="itemCond">
+                  <option value="damaged">damaged</option>
+                  <option value="unopened">unopened</option>
+                  <option value="opened_good">opened_good</option>
+                  <option value="UNKNOWN">UNKNOWN</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <div style="flex:1;"><label>Days Since Delivery</label><input type="number" id="daysSince" value="12" /></div>
+              <div style="flex:1;"><label>Workflow Mode</label>
+                <select id="flowMode">
+                  <option value="guided">Guided Flow</option>
+                  <option value="fixed_rule">Fixed-Rule Legacy</option>
+                </select>
+              </div>
+            </div>
+            <label>Idempotency Key</label>
+            <input type="text" id="idemKey" value="ret-demo-001" />
+            <div style="margin-top:10px;"><button type="submit" class="btn" id="submitReturnBtn">Submit Return Request</button></div>
+          </form>
+          <div id="orderInfoBox" style="margin-top:10px; font-size:12px; color:var(--muted);"></div>
+        </div>
+
+        <div class="card">
+          <h2>Support Escalations</h2>
+          <div id="escalationsBox" style="font-size:12px; color:var(--muted);">No escalations opened yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Merchant After-Sales Queue &amp; Simulated Restock Actions</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Return / Order ID</th><th>Mode &amp; Reason</th><th>Routing State</th><th>Restock &amp; Refund</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="returnsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

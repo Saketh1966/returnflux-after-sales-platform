@@ -1,0 +1,87 @@
+{
+  "generated_at_utc": "2026-12-30T11:56:18+00:00",
+  "reconciliation": {
+    "zip_sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+    "raw_orders_count": 99441,
+    "mart_orders_count": 99441,
+    "order_row_diff": 0,
+    "raw_items_sum_brl": 15843553.24,
+    "mart_items_sum_brl": 15843553.24,
+    "items_reconciliation_diff_brl": 0.0,
+    "raw_payments_sum_brl": 16008872.12,
+    "mart_payments_sum_brl": 16008872.12,
+    "payments_reconciliation_diff_brl": 0.0,
+    "missing_reviews_count": 768,
+    "delivered_orders_count": 96478,
+    "late_delivered_orders_count": 6534,
+    "late_delivery_rate": 0.0677
+  },
+  "olist_descriptive_correlation": {
+    "delivered_orders_with_review": 95824,
+    "spearman_delay_vs_review": -0.1762,
+    "spearman_p_value": 0.0,
+    "segments": [
+      {
+        "delivery_segment": "canceled_or_unavailable",
+        "order_count": 1200,
+        "avg_order_brl": 87.74,
+        "avg_review_score": 1.666,
+        "low_review_share": 0.8067
+      },
+      {
+        "delivery_segment": "late_gt_5_days",
+        "order_count": 3659,
+        "avg_order_brl": 182.48,
+        "avg_review_score": 1.738,
+        "low_review_share": 0.7814
+      },
+      {
+        "delivery_segment": "missing_delivery_date",
+        "order_count": 1649,
+        "avg_order_brl": 184.71,
+        "avg_review_score": 1.817,
+        "low_review_share": 0.755
+      },
+      {
+        "delivery_segment": "late_1_to_5_days",
+        "order_count": 2722,
+        "avg_order_brl": 163.91,
+        "avg_review_score": 2.989,
+        "low_review_share": 0.4115
+      },
+      {
+        "delivery_segment": "on_time_or_early",
+        "order_count": 89443,
+        "avg_order_brl": 158.49,
+        "avg_review_score": 4.291,
+        "low_review_share": 0.0923
+      }
+    ]
+  },
+  "seeded_replay_300": {
+    "cases_evaluated": 300,
+    "fixed_rule_routing_accuracy": 1.0,
+    "guided_flow_routing_accuracy": 1.0,
+    "fixed_state_breakdown": {
+      "auto_rejected": 122,
+      "auto_approved": 59,
+      "manual_review": 119
+    },
+    "guided_state_breakdown": {
+      "guided_grace_review": 1,
+      "out_of_window_closed": 87,
+      "instant_refund_approved": 26,
+      "merchant_inspection": 107,
+      "manual_review": 77,
+      "escalated_billing_check": 2
+    },
+    "triage_p50_ms": 0.0025,
+    "triage_p95_ms": 0.0047
+  },
+  "human_usability_studies_conducted": 0,
+  "limitations": [
+    "Olist provides delivery and review scores only; true product return reasons, courier damage claims, and fraud labels do not exist in the source dataset.",
+    "300 seeded return cases validate deterministic state-machine conformance against independent rules and do not claim live conversion or retention lift.",
+    "Zero human usability sessions were conducted (protocol only at docs/usability_scenarios.md)."
+  ]
+}

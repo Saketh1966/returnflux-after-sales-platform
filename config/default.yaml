@@ -1,0 +1,11 @@
+seed: 42
+
+dataset:
+  name: "Olist Brazilian E-Commerce Public Dataset (Kaggle)"
+  url: "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+  license: "CC BY-NC-SA 4.0"
+
+policy:
+  standard_return_window_days: 30
+  low_value_auto_refund_threshold_brl: 120.0
+  late_delivery_auto_waive_days: 5
